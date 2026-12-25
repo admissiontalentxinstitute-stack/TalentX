@@ -1571,6 +1571,53 @@ a {
   background-color: var(--accent);
 }
 
+.footer-previews {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-size: 0.78rem;
+}
+
+.footer-previews-label {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.footer-previews-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-previews-links a {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.footer-previews-links a:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #0F172A;
+}
+
+.footer-previews-sep {
+  color: rgba(255, 255, 255, 0.35);
+  margin: 0 2px;
+}
+
 /* --- Responsive Breakpoints --- */
 @media (max-width: 992px) {
   .banner-container {

@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shree TalentX Institute — Empowering Education, Inspiring Success</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#fbbc0e",
+            "tertiary": "#d4dcf6",
+            "inverse-on-surface": "#2a3040",
+            "on-secondary-container": "#b9b8b4",
+            "on-error": "#690005",
+            "on-primary-fixed-variant": "#5c4300",
+            "surface-container": "#191f2f",
+            "on-tertiary": "#283044",
+            "on-secondary": "#30312e",
+            "on-primary": "#402d00",
+            "surface-dim": "#0d1322",
+            "on-secondary-fixed": "#1b1c19",
+            "on-surface-variant": "#d4c5ac",
+            "surface-variant": "#2f3445",
+            "inverse-primary": "#795900",
+            "surface-container-lowest": "#080e1d",
+            "primary": "#ffd88a",
+            "on-error-container": "#ffdad6",
+            "tertiary-container": "#b9c0da",
+            "on-tertiary-fixed": "#131b2e",
+            "error": "#ffb4ab",
+            "tertiary-fixed-dim": "#bec6e0",
+            "secondary-container": "#494946",
+            "secondary-fixed-dim": "#c8c6c2",
+            "tertiary-fixed": "#dae2fc",
+            "secondary-fixed": "#e4e2dd",
+            "inverse-surface": "#dde2f8",
+            "on-primary-fixed": "#261a00",
+            "surface-tint": "#fbbc0e",
+            "on-surface": "#dde2f8",
+            "on-tertiary-fixed-variant": "#3f465b",
+            "surface-container-highest": "#2f3445",
+            "on-tertiary-container": "#464e64",
+            "background": "#0d1322",
+            "surface-container-high": "#242a3a",
+            "surface": "#0d1322",
+            "surface-bright": "#33394a",
+            "on-secondary-fixed-variant": "#474744",
+            "on-background": "#dde2f8",
+            "outline": "#9c8f78",
+            "error-container": "#93000a",
+            "primary-container": "#f5b700",
+            "on-primary-container": "#664a00",
+            "surface-container-low": "#151b2b",
+            "primary-fixed": "#ffdea0",
+            "secondary": "#c8c6c2",
+            "outline-variant": "#504532"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "display-xl-mobile": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "headline-md": ["Playfair Display"],
+            "display-lg": ["Playfair Display"],
+            "label-lg": ["Inter"],
+            "display-xl": ["Playfair Display"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Playfair Display"],
+            "body-sm": ["Inter"],
+            "display-lg-mobile": ["Playfair Display"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Inter"]
+          },
+          "fontSize": {
+            "display-xl-mobile": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.005em", "fontWeight": "500" }],
+            "display-lg": ["48px", { "lineHeight": "54px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.08em", "fontWeight": "600" }],
+            "display-xl": ["64px", { "lineHeight": "68px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .wireframe-crosshair {
+      background-image:
+        linear-gradient(to top right, transparent calc(50% - 1px), rgba(245, 183, 0, 0.22) calc(50% - 1px), rgba(245, 183, 0, 0.22) calc(50% + 1px), transparent calc(50% + 1px)),
+        linear-gradient(to bottom right, transparent calc(50% - 1px), rgba(245, 183, 0, 0.22) calc(50% - 1px), rgba(245, 183, 0, 0.22) calc(50% + 1px), transparent calc(50% + 1px));
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- 1. Top Dark Gold-Bordered Announcement Bar -->
+<div class="w-full bg-surface-container-lowest border-b border-primary-container py-2.5 px-4">
+<div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center">
+<span class="font-label-sm text-label-sm uppercase text-primary-container tracking-widest">LIMITED TIME OFFER</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-sm text-label-sm uppercase text-on-surface">CRASH COURSES NOW LIVE</span>
+<span class="text-outline-variant hidden sm:inline">•</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Classes 9th–10th &amp; 11th–12th • PCM | PCB | Commerce | Arts</span>
+<span class="text-outline-variant hidden md:inline">•</span>
+<span class="font-label-md text-label-md text-primary bg-surface-container px-2.5 py-0.5 border border-outline-variant" id="countdown-timer">03d : 12h : 45m : 28s</span>
+<span class="text-outline-variant hidden sm:inline">•</span>
+<a class="font-label-md text-label-md text-primary-container hover:text-primary transition-colors duration-200" href="#contact">Enroll Now →</a>
+</div>
+</div>
+<!-- 2. Sleek Dark Architectural Header -->
+<header class="sticky top-0 z-40 w-full bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center w-full">
+<a class="flex items-center gap-3 group" href="#">
+<div class="w-10 h-10 border border-primary-container flex items-center justify-center bg-surface-container">
+<span class="material-symbols-outlined text-primary-container">school</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold">SHREE TALENTX INSTITUTE</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Empowering Education • Inspiring Success</div>
+</div>
+</a>
+<nav class="hidden lg:flex items-center gap-7">
+<a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-200" href="#programs">Programs</a>
+<a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-200" href="#ai-skills">AI &amp; Future Skills</a>
+<a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-200" href="#faculty">Faculty</a>
+<a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-200" href="#about">About Us</a>
+<a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-200" href="#facility">Facility</a>
+<a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-200" href="#contact">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<a class="border border-primary-container text-primary-container hover:bg-primary-container hover:text-on-primary-fixed font-label-md text-label-md uppercase px-5 py-2.5 transition-colors duration-200 active:scale-95" href="#contact">
+          Enroll Now
+        </a>
+</div>
+</div>
+</header>
+<main>
+<!-- 3. 100% FULL-WIDTH IMAGE-ONLY Hero Banner Carousel (approx 500px tall) -->
+<section class="relative w-full h-[500px] bg-surface-container-low border-b border-outline-variant overflow-hidden">
+<div class="w-full h-full relative" id="hero-carousel">
+<!-- Slide 1 -->
+<div class="carousel-slide absolute inset-0 w-full h-full wireframe-crosshair flex items-center justify-center transition-opacity duration-500 opacity-100"><img alt="Shree TalentX Institute Classroom" class="w-full h-full object-cover" src="../images/redesign/facility-classroom.jpg"/></div>
+<!-- Slide 2 -->
+<div class="carousel-slide absolute inset-0 w-full h-full wireframe-crosshair flex items-center justify-center transition-opacity duration-500 opacity-0 pointer-events-none">
+<div class="w-16 h-16 border border-outline-variant bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-3xl">image</span>
+</div>
+</div>
+<!-- Slide 3 -->
+<div class="carousel-slide absolute inset-0 w-full h-full wireframe-crosshair flex items-center justify-center transition-opacity duration-500 opacity-0 pointer-events-none">
+<div class="w-16 h-16 border border-outline-variant bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-3xl">photo_library</span>
+</div>
+</div>
+</div>
+<!-- Minimal Left/Right Prev/Next Chevron Arrows -->
+<button aria-label="Previous slide" class="absolute left-6 top-1/2 -translate-y-1/2 w-10 h-10 bg-surface/80 border border-outline-variant hover:border-primary-container text-on-surface flex items-center justify-center transition-colors duration-200" id="prev-slide">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button aria-label="Next slide" class="absolute right-6 top-1/2 -translate-y-1/2 w-10 h-10 bg-surface/80 border border-outline-variant hover:border-primary-container text-on-surface flex items-center justify-center transition-colors duration-200" id="next-slide">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<!-- Minimal Bottom-Center Dots -->
+<div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2.5">
+<button aria-label="Slide 1" class="carousel-dot w-2.5 h-2.5 bg-primary-container transition-all duration-200" data-index="0"></button>
+<button aria-label="Slide 2" class="carousel-dot w-2.5 h-2.5 bg-outline-variant hover:bg-primary transition-all duration-200" data-index="1"></button>
+<button aria-label="Slide 3" class="carousel-dot w-2.5 h-2.5 bg-outline-variant hover:bg-primary transition-all duration-200" data-index="2"></button>
+</div>
+</section>
+<!-- 4. Dark Monumental Brand Intro Band -->
+<section class="w-full bg-surface py-20 px-8 border-b border-outline-variant" id="about">
+<div class="max-w-7xl mx-auto">
+<div class="max-w-4xl mx-auto text-center">
+<div class="inline-block border border-primary-container px-4 py-1.5 mb-8">
+<span class="font-label-md text-label-md text-primary-container">Classes 6th–10th | 11th–12th (PCM • PCB • Arts • Commerce | AI &amp; Future Skills)</span>
+</div>
+<h1 class="font-display-xl text-display-xl text-on-surface mb-8">
+            Empowering Education, Inspiring Success
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mx-auto">
+            Comprehensive all-subject coaching institute in Udaipur, Rajasthan. We provide structured learning, individual attention, dedicated self-study desks, pantry facilities, and innovative teaching methods for students striving for academic excellence and future skill readiness.
+          </p>
+</div>
+<!-- 4-column hairline-divided horizontal metrics/highlight strip -->
+<div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-outline-variant divide-y md:divide-y-0 md:divide-x divide-outline-variant bg-surface-container-low">
+<div class="p-6">
+<div class="w-6 h-0.5 bg-primary-container mb-4"></div>
+<p class="font-body-md text-body-md text-on-surface">All Subjects &amp; AI Skills — Classes 6th–10th &amp; 11th–12th</p>
+</div>
+<div class="p-6">
+<div class="w-6 h-0.5 bg-primary-container mb-4"></div>
+<p class="font-body-md text-body-md text-on-surface">Self-Study Desks — Quiet individual study space</p>
+</div>
+<div class="p-6">
+<div class="w-6 h-0.5 bg-primary-container mb-4"></div>
+<p class="font-body-md text-body-md text-on-surface">Pantry Facility — Clean refreshments &amp; water</p>
+</div>
+<div class="p-6">
+<div class="w-6 h-0.5 bg-primary-container mb-4"></div>
+<p class="font-body-md text-body-md text-on-surface">Fortune 80 Complex — 5th Floor, University Road, Udaipur</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Academic Progression — HORIZONTAL STEPPER TIMELINE -->
+<section class="w-full bg-surface py-24 px-8 border-b border-outline-variant" id="programs">
+<div class="max-w-7xl mx-auto">
+<div class="max-w-3xl mb-16">
+<span class="font-label-md text-label-md uppercase text-primary-container block mb-3">ACADEMIC PROGRAMS</span>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-4">Comprehensive All-Subject Coaching</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Structured learning modules tailored for foundational clarity, board prep, and stream-specific mastery.</p>
+</div>
+<!-- Horizontal Gold-Line Progression Track -->
+<div class="relative">
+<div class="hidden lg:block absolute top-5 left-0 right-0 h-0.5 bg-primary-container"></div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 relative">
+<!-- Stage 01 -->
+<div class="flex flex-col">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-10 h-10 rounded-full bg-surface border-2 border-primary-container flex items-center justify-center z-10">
+<span class="font-label-md text-label-md text-primary-container">01</span>
+</div>
+<span class="font-label-md text-label-md uppercase text-on-surface-variant">Stage 01</span>
+</div>
+<div class="bg-surface-container border border-outline-variant p-8 flex-1 flex flex-col justify-between">
+<div>
+<div class="font-label-md text-label-md text-primary-container mb-2">Classes 6th – 8th</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Foundation Courses</h3>
+<p class="font-body-sm text-body-sm text-primary mb-4">Building Strong Concepts. Creating Bright Futures.</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Focusing on core concept clarity, fundamental problem-solving skills, and building confident study habits early in a student's academic journey across all subjects.</p>
+<ul class="space-y-2.5 mb-8 border-t border-outline-variant pt-6">
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-base mt-0.5">check</span>
+<span>Complete All-Subject Coverage</span>
+</li>
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-base mt-0.5">check</span>
+<span>Strong Conceptual Basis</span>
+</li>
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-base mt-0.5">check</span>
+<span>Regular Skill Evaluation</span>
+</li>
+</ul>
+</div>
+<a class="inline-block text-center border border-primary-container text-primary-container hover:bg-primary-container hover:text-on-primary-fixed font-label-md text-label-md uppercase py-3 px-6 transition-colors duration-200" href="#contact">
+                  Enroll Now
+                </a>
+</div>
+</div>
+<!-- Stage 02 (Elevated Gold Frame) -->
+<div class="flex flex-col">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center z-10">
+<span class="font-label-md text-label-md text-on-primary-fixed">02</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase bg-primary-container text-on-primary-fixed px-2.5 py-0.5">CORE ACADEMIC</span>
+</div>
+<div class="bg-surface-container-high border-2 border-primary-container p-8 flex-1 flex flex-col justify-between">
+<div>
+<div class="font-label-md text-label-md text-primary-container mb-2">Classes 9th – 10th</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Secondary Level Mastery</h3>
+<p class="font-body-sm text-body-sm text-primary mb-4">All Subjects Coaching</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Rigorous academic preparation aimed at strengthening subject knowledge, exam confidence, and structured revision methodologies.</p>
+<ul class="space-y-2.5 mb-8 border-t border-outline-variant pt-6">
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-base mt-0.5">check</span>
+<span>Thorough Syllabus Alignment</span>
+</li>
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-base mt-0.5">check</span>
+<span>Mathematics, Science &amp; SST</span>
+</li>
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-base mt-0.5">check</span>
+<span>English, Hindi, Sanskrit &amp; CS</span>
+</li>
+</ul>
+</div>
+<a class="inline-block text-center bg-primary-container text-on-primary-fixed hover:bg-primary font-label-md text-label-md uppercase py-3 px-6 transition-colors duration-200" href="#contact">
+                  Enroll Now
+                </a>
+</div>
+</div>
+<!-- Stage 03 -->
+<div class="flex flex-col">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-10 h-10 rounded-full bg-surface border-2 border-primary-container flex items-center justify-center z-10">
+<span class="font-label-md text-label-md text-primary-container">03</span>
+</div>
+<span class="font-label-md text-label-md uppercase text-on-surface-variant">Stage 03</span>
+</div>
+<div class="bg-surface-container border border-outline-variant p-8 flex-1 flex flex-col justify-between">
+<div>
+<div class="font-label-md text-label-md text-primary-container mb-2">Classes 11th – 12th</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Senior Secondary Coaching</h3>
+<p class="font-body-sm text-body-sm text-primary mb-4">PCM | PCB | Arts | Commerce</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Advanced coaching tailored for high-school students, offering specialized instruction across PCM, PCB, Arts, and Commerce streams to foster academic rigor.</p>
+<ul class="space-y-2.5 mb-8 border-t border-outline-variant pt-6">
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-base mt-0.5">check</span>
+<span>Stream-Focused Instruction</span>
+</li>
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-base mt-0.5">check</span>
+<span>Advanced Topic Breakdown</span>
+</li>
+<li class="flex items-start gap-2.5 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-base mt-0.5">check</span>
+<span>Higher-Order Problem Solving</span>
+</li>
+</ul>
+</div>
+<a class="inline-block text-center border border-primary-container text-primary-container hover:bg-primary-container hover:text-on-primary-fixed font-label-md text-label-md uppercase py-3 px-6 transition-colors duration-200" href="#contact">
+                  Enroll Now
+                </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Ivory Contrast Subject Index -->
+<section class="w-full bg-secondary-fixed text-on-tertiary-fixed py-24 px-8 border-b border-outline-variant">
+<div class="max-w-7xl mx-auto space-y-20">
+<!-- Section A -->
+<div>
+<div class="flex items-baseline justify-between border-b-2 border-on-tertiary-fixed pb-4 mb-8">
+<h2 class="font-headline-lg text-headline-lg text-on-tertiary-fixed">Foundation Courses | Classes 6th – 8th</h2>
+<span class="font-label-md text-label-md uppercase text-on-tertiary-fixed-variant">08 Subjects</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-on-tertiary-fixed/20">
+<div class="p-6 border-b sm:border-r border-on-tertiary-fixed/20 font-body-lg text-body-lg font-medium">Mathematics</div>
+<div class="p-6 border-b lg:border-r border-on-tertiary-fixed/20 font-body-lg text-body-lg font-medium">Science</div>
+<div class="p-6 border-b sm:border-r border-on-tertiary-fixed/20 font-body-lg text-body-lg font-medium">English</div>
+<div class="p-6 border-b border-on-tertiary-fixed/20 font-body-lg text-body-lg font-medium">Hindi</div>
+<div class="p-6 border-b lg:border-b-0 sm:border-r border-on-tertiary-fixed/20 font-body-lg text-body-lg font-medium">Sanskrit</div>
+<div class="p-6 border-b lg:border-b-0 lg:border-r border-on-tertiary-fixed/20 font-body-lg text-body-lg font-medium">Social Science (History, Geography &amp; Civics)</div>
+<div class="p-6 border-b sm:border-b-0 sm:border-r border-on-tertiary-fixed/20 font-body-lg text-body-lg font-medium">Computer Science</div>
+<div class="p-6 font-body-lg text-body-lg font-medium">General Knowledge (GK)</div>
+</div>
+</div>
+<!-- Section B -->
+<div>
+<div class="flex items-baseline justify-between border-b-2 border-on-tertiary-fixed pb-4 mb-8">
+<h2 class="font-headline-lg text-headline-lg text-on-tertiary-fixed">Subjects Offered – Classes 9th &amp; 10th</h2>
+<span class="font-label-md text-label-md uppercase text-on-tertiary-fixed-variant">07 Subjects</span>
+</div>
+<div class="divide-y divide-on-tertiary-fixed/20 border-y border-on-tertiary-fixed/20">
+<div class="py-4 px-2 flex items-center gap-6">
+<span class="font-label-md text-label-md text-on-primary-fixed-variant">01</span>
+<span class="font-body-lg text-body-lg font-medium">Mathematics</span>
+</div>
+<div class="py-4 px-2 flex items-center gap-6">
+<span class="font-label-md text-label-md text-on-primary-fixed-variant">02</span>
+<span class="font-body-lg text-body-lg font-medium">Science</span>
+</div>
+<div class="py-4 px-2 flex items-center gap-6">
+<span class="font-label-md text-label-md text-on-primary-fixed-variant">03</span>
+<span class="font-body-lg text-body-lg font-medium">English</span>
+</div>
+<div class="py-4 px-2 flex items-center gap-6">
+<span class="font-label-md text-label-md text-on-primary-fixed-variant">04</span>
+<span class="font-body-lg text-body-lg font-medium">Hindi</span>
+</div>
+<div class="py-4 px-2 flex items-center gap-6">
+<span class="font-label-md text-label-md text-on-primary-fixed-variant">05</span>
+<span class="font-body-lg text-body-lg font-medium">Social Science (SST)</span>
+</div>
+<div class="py-4 px-2 flex items-center gap-6">
+<span class="font-label-md text-label-md text-on-primary-fixed-variant">06</span>
+<span class="font-body-lg text-body-lg font-medium">Sanskrit</span>
+</div>
+<div class="py-4 px-2 flex items-center gap-6">
+<span class="font-label-md text-label-md text-on-primary-fixed-variant">07</span>
+<span class="font-body-lg text-body-lg font-medium">Computer Science (if applicable)</span>
+</div>
+</div>
+</div>
+<!-- Section C -->
+<div>
+<div class="flex items-baseline justify-between border-b-2 border-on-tertiary-fixed pb-4 mb-8">
+<h2 class="font-headline-lg text-headline-lg text-on-tertiary-fixed">Class 11th &amp; 12th Academic Streams</h2>
+<span class="font-label-md text-label-md uppercase text-on-tertiary-fixed-variant">04 Streams</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-on-tertiary-fixed/20 divide-y md:divide-y-0 md:divide-x divide-primary-container">
+<div class="p-8 flex flex-col justify-between">
+<div>
+<div class="font-headline-md text-headline-md text-on-tertiary-fixed mb-4">PCM</div>
+<p class="font-body-md text-body-md text-on-tertiary-fixed-variant">Physics, Chemistry &amp; Mathematics structured coaching for analytical precision.</p>
+</div>
+<div class="mt-8 w-8 h-0.5 bg-primary-container"></div>
+</div>
+<div class="p-8 flex flex-col justify-between">
+<div>
+<div class="font-headline-md text-headline-md text-on-tertiary-fixed mb-4">PCB</div>
+<p class="font-body-md text-body-md text-on-tertiary-fixed-variant">Physics, Chemistry &amp; Biology thorough conceptual learning and practice.</p>
+</div>
+<div class="mt-8 w-8 h-0.5 bg-primary-container"></div>
+</div>
+<div class="p-8 flex flex-col justify-between">
+<div>
+<div class="font-headline-md text-headline-md text-on-tertiary-fixed mb-4">Arts</div>
+<p class="font-body-md text-body-md text-on-tertiary-fixed-variant">Humanities and Social Sciences with in-depth topic coverage and guided writing.</p>
+</div>
+<div class="mt-8 w-8 h-0.5 bg-primary-container"></div>
+</div>
+<div class="p-8 flex flex-col justify-between">
+<div>
+<div class="font-headline-md text-headline-md text-on-tertiary-fixed mb-4">Commerce</div>
+<p class="font-body-md text-body-md text-on-tertiary-fixed-variant">Accountancy, Business Studies &amp; Economics with practical problem solving.</p>
+</div>
+<div class="mt-8 w-8 h-0.5 bg-primary-container"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. AI & Future Skills — Dark Futuristic Tech Strip -->
+<section class="w-full bg-surface py-24 px-8 border-b border-outline-variant" id="ai-skills">
+<div class="max-w-7xl mx-auto">
+<div class="max-w-3xl mb-14">
+<span class="inline-block border border-primary-container px-3 py-1 font-label-sm text-label-sm uppercase text-primary-container mb-4">CLASSES 6TH TO 8TH</span>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-3">AI &amp; Future Skills</h2>
+<p class="font-headline-sm text-headline-sm text-primary">Learn AI Today. Lead Tomorrow.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-outline-variant bg-surface-container-low">
+<div class="p-6 border-b sm:border-r border-outline-variant hover:bg-surface-container transition-colors duration-200">
+<div class="font-label-lg text-label-lg text-primary-container mb-3">01</div>
+<div class="font-body-lg text-body-lg text-on-surface">Introduction to Artificial Intelligence</div>
+</div>
+<div class="p-6 border-b lg:border-r border-outline-variant hover:bg-surface-container transition-colors duration-200">
+<div class="font-label-lg text-label-lg text-primary-container mb-3">02</div>
+<div class="font-body-lg text-body-lg text-on-surface">AI Tools &amp; Applications</div>
+</div>
+<div class="p-6 border-b sm:border-r border-outline-variant hover:bg-surface-container transition-colors duration-200">
+<div class="font-label-lg text-label-lg text-primary-container mb-3">03</div>
+<div class="font-body-lg text-body-lg text-on-surface">Prompt Engineering Basics</div>
+</div>
+<div class="p-6 border-b border-outline-variant hover:bg-surface-container transition-colors duration-200">
+<div class="font-label-lg text-label-lg text-primary-container mb-3">04</div>
+<div class="font-body-lg text-body-lg text-on-surface">AI-Based Creative Projects</div>
+</div>
+<div class="p-6 border-b lg:border-b-0 sm:border-r border-outline-variant hover:bg-surface-container transition-colors duration-200">
+<div class="font-label-lg text-label-lg text-primary-container mb-3">05</div>
+<div class="font-body-lg text-body-lg text-on-surface">Smart Learning with AI</div>
+</div>
+<div class="p-6 border-b lg:border-b-0 lg:border-r border-outline-variant hover:bg-surface-container transition-colors duration-200">
+<div class="font-label-lg text-label-lg text-primary-container mb-3">06</div>
+<div class="font-body-lg text-body-lg text-on-surface">Basic Coding &amp; Logical Thinking</div>
+</div>
+<div class="p-6 border-b sm:border-b-0 sm:border-r border-outline-variant hover:bg-surface-container transition-colors duration-200">
+<div class="font-label-lg text-label-lg text-primary-container mb-3">07</div>
+<div class="font-body-lg text-body-lg text-on-surface">Digital Literacy &amp; Online Safety</div>
+</div>
+<div class="p-6 hover:bg-surface-container transition-colors duration-200">
+<div class="font-label-lg text-label-lg text-primary-container mb-3">08</div>
+<div class="font-body-lg text-body-lg text-on-surface">Creative Problem Solving</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. Meet Our Expert Faculty — Spotlight Roster Layout -->
+<section class="w-full bg-surface py-24 px-8 border-b border-outline-variant" id="faculty">
+<div class="max-w-7xl mx-auto">
+<div class="max-w-3xl mb-16">
+<span class="font-label-md text-label-md uppercase text-primary-container block mb-3">MEET OUR EXPERT FACULTY</span>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-4">Learn From Experienced Educators. Grow With Confidence.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">At Shree TalentX Institute, our dedicated teaching faculty focuses on concept-based learning, personal attention and academic excellence. We believe in building strong foundations and helping every student achieve their full potential.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Faculty 1 -->
+<div class="bg-surface-container border border-outline-variant border-b-2 border-b-primary-container flex flex-col">
+<div class="aspect-[3/4] w-full bg-surface-container-low wireframe-crosshair border-b border-outline-variant flex items-center justify-center"><img alt="Senior Science &amp; Math Educator" class="w-full h-full object-cover object-top" src="../images/redesign/faculty-pcm.jpg"/></div>
+<div class="p-6 flex-1 flex flex-col">
+<span class="inline-block self-start border border-outline-variant px-2.5 py-0.5 font-label-sm text-label-sm uppercase text-primary-container mb-3">Mathematics &amp; Physics</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Senior Science &amp; Math Educator</h3>
+<div class="font-body-sm text-body-sm text-primary mb-3">Classes 9th–12th (PCM)</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Specializing in concept-based problem solving, analytical clarity, and board exam strategy tailored for student success.</p>
+</div>
+</div>
+<!-- Faculty 2 -->
+<div class="bg-surface-container border border-outline-variant border-b-2 border-b-primary-container flex flex-col">
+<div class="aspect-[3/4] w-full bg-surface-container-low wireframe-crosshair border-b border-outline-variant flex items-center justify-center"><img alt="Biology &amp; Life Sciences Faculty" class="w-full h-full object-cover object-top" src="../images/redesign/faculty-pcb.jpg"/></div>
+<div class="p-6 flex-1 flex flex-col">
+<span class="inline-block self-start border border-outline-variant px-2.5 py-0.5 font-label-sm text-label-sm uppercase text-primary-container mb-3">Biology &amp; Chemistry</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Biology &amp; Life Sciences Faculty</h3>
+<div class="font-body-sm text-body-sm text-primary mb-3">Classes 9th–12th (PCB)</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Focuses on interactive explanations, thorough diagrammatic concepts, and individual attention for every learner.</p>
+</div>
+</div>
+<!-- Faculty 3 -->
+<div class="bg-surface-container border border-outline-variant border-b-2 border-b-primary-container flex flex-col">
+<div class="aspect-[3/4] w-full bg-surface-container-low wireframe-crosshair border-b border-outline-variant flex items-center justify-center"><img alt="Commerce &amp; Economics Mentor" class="w-full h-full object-cover object-top" src="../images/redesign/faculty-commerce.jpg"/></div>
+<div class="p-6 flex-1 flex flex-col">
+<span class="inline-block self-start border border-outline-variant px-2.5 py-0.5 font-label-sm text-label-sm uppercase text-primary-container mb-3">Commerce &amp; Accountancy</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Commerce &amp; Economics Mentor</h3>
+<div class="font-body-sm text-body-sm text-primary mb-3">Classes 11th–12th (Commerce)</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Expert guidance in accountancy numericals, economic principles, and practical business case studies.</p>
+</div>
+</div>
+<!-- Faculty 4 -->
+<div class="bg-surface-container border border-outline-variant border-b-2 border-b-primary-container flex flex-col">
+<div class="aspect-[3/4] w-full bg-surface-container-low wireframe-crosshair border-b border-outline-variant flex items-center justify-center"><img alt="Foundation Level Lead Educator" class="w-full h-full object-cover object-top" src="../images/redesign/faculty-humanities.jpg"/></div>
+<div class="p-6 flex-1 flex flex-col">
+<span class="inline-block self-start border border-outline-variant px-2.5 py-0.5 font-label-sm text-label-sm uppercase text-primary-container mb-3">Foundation &amp; Humanities</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Foundation Level Lead Educator</h3>
+<div class="font-body-sm text-body-sm text-primary mb-3">Classes 6th–10th (SST &amp; Languages)</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Building strong academic fundamentals, critical thinking, and learning confidence in secondary school students.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. Core Values — Centered Dual Pillar Band on Ivory -->
+<section class="w-full bg-secondary-fixed text-on-tertiary-fixed py-24 px-8 border-b border-outline-variant">
+<div class="max-w-5xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-on-tertiary-fixed/20 border border-on-tertiary-fixed/20">
+<div class="p-12 text-center">
+<div class="w-12 h-12 mx-auto mb-6 border border-on-tertiary-fixed flex items-center justify-center font-headline-md text-headline-md text-on-tertiary-fixed">E</div>
+<h3 class="font-headline-lg text-headline-lg text-on-tertiary-fixed mb-4">Excellence</h3>
+<p class="font-body-md text-body-md text-on-tertiary-fixed-variant">Striving for the highest standards in education through structured learning, dedicated guidance, and constant academic growth for every student.</p>
+</div>
+<div class="p-12 text-center">
+<div class="w-12 h-12 mx-auto mb-6 border border-on-tertiary-fixed flex items-center justify-center font-headline-md text-headline-md text-on-tertiary-fixed">I</div>
+<h3 class="font-headline-lg text-headline-lg text-on-tertiary-fixed mb-4">Innovation</h3>
+<p class="font-body-md text-body-md text-on-tertiary-fixed-variant">Adopting modern and effective teaching methods that make learning engaging, accessible, and structured for lasting conceptual understanding.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 10. Modern Campus & Facilities — ALTERNATING ZIG-ZAG FULL-WIDTH ROWS -->
+<section class="w-full bg-surface py-24 px-8 border-b border-outline-variant" id="facility">
+<div class="max-w-7xl mx-auto">
+<div class="max-w-3xl mb-16">
+<h2 class="font-display-lg text-display-lg text-on-surface mb-4">Modern Campus &amp; Facilities</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Situated on the 5th floor of Fortune 80 Complex on University Road, our institute provides a clean, bright, and focused educational environment equipped with dedicated student self-study desks and pantry facilities.</p>
+</div>
+<div class="space-y-12">
+<!-- Row 1: Image Left 60% / Text Right 40% -->
+<div class="grid grid-cols-1 lg:grid-cols-10 border border-outline-variant bg-surface-container-low">
+<div class="lg:col-span-6 h-80 lg:h-96 wireframe-crosshair border-b lg:border-b-0 lg:border-r border-outline-variant flex items-center justify-center"><img alt="State-of-the-Art Interactive Classroom" class="w-full h-full object-cover" src="../images/redesign/facility-classroom.jpg"/></div>
+<div class="lg:col-span-4 p-10 flex flex-col justify-center">
+<div class="w-8 h-0.5 bg-primary-container mb-5"></div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">State-of-the-Art Interactive Classroom</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Our flagship classroom in Udaipur features ergonomic seating, spacious study tables, ample natural daylight, and subtle navy and gold institute branding, ensuring an immersive and focused learning environment for every student.</p>
+</div>
+</div>
+<!-- Row 2: Text Left 40% / Image Right 60% -->
+<div class="grid grid-cols-1 lg:grid-cols-10 border border-outline-variant bg-surface-container-low">
+<div class="lg:col-span-4 p-10 flex flex-col justify-center order-2 lg:order-1">
+<div class="w-8 h-0.5 bg-primary-container mb-5"></div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Inspiring Panoramic Study Zone</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Bright, expansive layout with comfortable seating facing panoramic city views, creating a clear and inspiring focus area for students.</p>
+</div>
+<div class="lg:col-span-6 h-80 lg:h-96 wireframe-crosshair border-b lg:border-b-0 lg:border-l border-outline-variant flex items-center justify-center order-1 lg:order-2"><img alt="Inspiring Panoramic Study Zone" class="w-full h-full object-cover" src="../images/redesign/facility-panoramic.jpg"/></div>
+</div>
+<!-- Row 3: Image Left 60% / Text Right 40% -->
+<div class="grid grid-cols-1 lg:grid-cols-10 border border-outline-variant bg-surface-container-low">
+<div class="lg:col-span-6 h-80 lg:h-96 wireframe-crosshair border-b lg:border-b-0 lg:border-r border-outline-variant flex items-center justify-center"><img alt="Structured Learning Environment" class="w-full h-full object-cover" src="../images/redesign/banner-2.jpg"/></div>
+<div class="lg:col-span-4 p-10 flex flex-col justify-center">
+<div class="w-8 h-0.5 bg-primary-container mb-5"></div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Structured Learning Environment</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Clean, well-lit conference-style table setups designed to facilitate focused lectures, group problem-solving, and individual mentorship.</p>
+</div>
+</div>
+<!-- Row 4: Text Left 40% / Image Right 60% -->
+<div class="grid grid-cols-1 lg:grid-cols-10 border border-outline-variant bg-surface-container-low">
+<div class="lg:col-span-4 p-10 flex flex-col justify-center order-2 lg:order-1">
+<div class="w-8 h-0.5 bg-primary-container mb-5"></div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Student Self-Study Desks</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Dedicated, quiet self-study desks providing students with an ideal individual study space for deep concentration, homework completion, and exam preparation.</p>
+</div>
+<div class="lg:col-span-6 h-80 lg:h-96 wireframe-crosshair border-b lg:border-b-0 lg:border-l border-outline-variant flex items-center justify-center order-1 lg:order-2"><img alt="Student Self-Study Desks" class="w-full h-full object-cover" src="../images/redesign/facility-self-study.jpg"/></div>
+</div>
+<!-- Row 5: Image Left 60% / Text Right 40% -->
+<div class="grid grid-cols-1 lg:grid-cols-10 border border-outline-variant bg-surface-container-low">
+<div class="lg:col-span-6 h-80 lg:h-96 wireframe-crosshair border-b lg:border-b-0 lg:border-r border-outline-variant flex items-center justify-center"><img alt="Pantry Facility" class="w-full h-full object-cover" src="../images/redesign/facility-pantry.jpg"/></div>
+<div class="lg:col-span-4 p-10 flex flex-col justify-center">
+<div class="w-8 h-0.5 bg-primary-container mb-5"></div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Pantry Facility</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Hygienic in-house pantry equipped with clean drinking water and refreshment amenities to ensure students stay energized and comfortable throughout their classes.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 11. Dark Prestige Contact & Quick Inquiry Split Panel -->
+<section class="w-full bg-surface border-b border-outline-variant" id="contact">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2">
+<!-- Left (Obsidian) -->
+<div class="p-10 lg:p-16 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-outline-variant">
+<div>
+<span class="font-label-md text-label-md uppercase text-primary-container block mb-3">GET IN TOUCH</span>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-10">Visit Shree TalentX Institute</h2>
+<div class="space-y-6 mb-10">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary-container mt-0.5">location_on</span>
+<div>
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant mb-1">Address</div>
+<p class="font-body-md text-body-md text-on-surface">5th floor fortune 80 complex university Rd , ayad udaipur rajasthan</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary-container mt-0.5">call</span>
+<div>
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant mb-1">Phone</div>
+<a class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors" href="tel:7231051234">7231051234</a>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary-container mt-0.5">mail</span>
+<div>
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant mb-1">Email</div>
+<a class="font-body-md text-body-md text-on-surface hover:text-primary transition-colors" href="mailto:admission.talentx.institute@gmail.com">admission.talentx.institute@gmail.com</a>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-4 mb-10">
+<a class="border border-primary-container text-primary-container hover:bg-primary-container hover:text-on-primary-fixed font-label-md text-label-md uppercase px-5 py-2.5 transition-colors duration-200" href="https://www.instagram.com/shree_talentx_institute?bqrl=MWg3dGllajRsZzBsMg==" target="_blank" rel="noopener noreferrer">
+                Follow on Instagram
+              </a>
+<a class="border border-outline-variant text-on-surface hover:border-primary-container hover:text-primary font-label-md text-label-md uppercase px-5 py-2.5 transition-colors duration-200" href="https://share.google/8e1W75fwEikuCp5AR" target="_blank" rel="noopener noreferrer">
+                View Google Profile
+              </a>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-6">
+<div class="font-label-sm text-label-sm uppercase text-primary-container mb-3">Operating Hours</div>
+<div class="space-y-1 font-body-sm text-body-sm text-on-surface-variant">
+<div>Monday-Saturday: 9:00 AM - 9:00 PM</div>
+<div>Sunday: Closed</div>
+</div>
+</div>
+</div>
+<!-- Right (Elevated Slate with Gold Top Border) -->
+<div class="p-10 lg:p-16 bg-surface-container border-t-2 border-t-primary-container">
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-8">Quick Contact Us</h3>
+<form class="space-y-5" id="whatsapp-form">
+<div>
+<label class="block font-label-sm text-label-sm uppercase text-on-surface-variant mb-2" for="full-name">Full Name *</label>
+<input class="w-full bg-surface-container-low border border-outline-variant focus:border-primary-container focus:ring-0 text-on-surface placeholder-outline px-4 py-3 font-body-md text-body-md" id="full-name" placeholder="Enter your full name" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm uppercase text-on-surface-variant mb-2" for="phone-number">Phone Number *</label>
+<input class="w-full bg-surface-container-low border border-outline-variant focus:border-primary-container focus:ring-0 text-on-surface placeholder-outline px-4 py-3 font-body-md text-body-md" id="phone-number" placeholder="Enter your phone number" required="" type="tel"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm uppercase text-on-surface-variant mb-2" for="class-program">Class / Program *</label>
+<select class="w-full bg-surface-container-low border border-outline-variant focus:border-primary-container focus:ring-0 text-on-surface px-4 py-3 font-body-md text-body-md" id="class-program" required="">
+<option value="Classes 6th–8th (Foundation)">Classes 6th–8th (Foundation)</option>
+<option value="Classes 9th–10th (All Subjects)">Classes 9th–10th (All Subjects)</option>
+<option value="Class 11th–12th (PCM)">Class 11th–12th (PCM)</option>
+<option value="Class 11th–12th (PCB)">Class 11th–12th (PCB)</option>
+<option value="Class 11th–12th (Commerce)">Class 11th–12th (Commerce)</option>
+<option value="Class 11th–12th (Arts)">Class 11th–12th (Arts)</option>
+<option value="AI &amp; Future Skills">AI &amp; Future Skills</option>
+<option value="Crash Course">Crash Course</option>
+</select>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm uppercase text-on-surface-variant mb-2" for="your-query">Your Query</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant focus:border-primary-container focus:ring-0 text-on-surface placeholder-outline px-4 py-3 font-body-md text-body-md" id="your-query" placeholder="Write your message or inquiry..." rows="4"></textarea>
+</div>
+<button class="w-full bg-[#25D366] hover:opacity-90 text-surface font-label-md text-label-md uppercase py-4 px-6 flex items-center justify-center gap-2 transition-opacity duration-200" type="submit">
+<span class="material-symbols-outlined text-lg">chat</span>
+<span>Send Message on WhatsApp</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- 12. Sleek Dark Footer -->
+<footer class="w-full bg-surface border-t border-outline-variant py-10 px-8">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+        © 2025 Shree TalentX Institute. All rights reserved.
+      </div>
+<div class="flex flex-wrap items-center gap-6">
+<a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Academic Integrity</a>
+<a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-200" href="#contact">Admissions</a>
+</div>
+</div>
+</footer>
+<!-- Floating bottom-right WhatsApp button (#25D366) -->
+<a aria-label="Chat on WhatsApp" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] text-surface flex items-center justify-center shadow-lg hover:scale-105 transition-transform duration-200" href="https://wa.me/917231051234" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-2xl">chat</span>
+</a>
+<script>
+    (function () {
+      const slides = document.querySelectorAll('.carousel-slide');
+      const dots = document.querySelectorAll('.carousel-dot');
+      const prevBtn = document.getElementById('prev-slide');
+      const nextBtn = document.getElementById('next-slide');
+      let current = 0;
+
+      function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('opacity-100', i === current);
+          slide.classList.toggle('opacity-0', i !== current);
+          slide.classList.toggle('pointer-events-none', i !== current);
+        });
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('bg-primary-container', i === current);
+          dot.classList.toggle('bg-outline-variant', i !== current);
+        });
+      }
+
+      prevBtn.addEventListener('click', () => showSlide(current - 1));
+      nextBtn.addEventListener('click', () => showSlide(current + 1));
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => showSlide(Number(dot.dataset.index)));
+      });
+
+      const timerEl = document.getElementById('countdown-timer');
+      let totalSeconds = (3 * 86400) + (12 * 3600) + (45 * 60) + 28;
+      setInterval(() => {
+        if (totalSeconds > 0) totalSeconds--;
+        const d = String(Math.floor(totalSeconds / 86400)).padStart(2, '0');
+        const h = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, '0');
+        const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+        const s = String(totalSeconds % 60).padStart(2, '0');
+        timerEl.textContent = `${d}d : ${h}h : ${m}m : ${s}s`;
+      }, 1000);
+
+      const form = document.getElementById('whatsapp-form');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('full-name').value.trim();
+        const phone = document.getElementById('phone-number').value.trim();
+        const program = document.getElementById('class-program').value;
+        const query = document.getElementById('your-query').value.trim();
+        const text = `Hello Shree TalentX Institute,%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AProgram: ${encodeURIComponent(program)}%0AQuery: ${encodeURIComponent(query || 'Admission Inquiry')}`;
+        window.open(`https://wa.me/917231051234?text=${text}`, '_blank');
+      });
+    })();
+  </script>
+
+<!-- Subtle Floating Preview Switcher (bottom-left, away from WhatsApp button) -->
+<div id="preview-nav" style="position:fixed;left:16px;bottom:16px;z-index:9999;font-family:'Open Sans',system-ui,sans-serif;">
+  <div id="preview-menu" style="display:none;flex-direction:column;gap:2px;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:8px;margin-bottom:8px;box-shadow:0 12px 32px rgba(0,0,0,0.35);min-width:230px;">
+    <a href="../index.html" style="display:block;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:700;color:#94d2bd;text-decoration:none;border-bottom:1px solid #1e293b;margin-bottom:4px;">&larr; Back to Current Live Site</a>
+    <a href="concept-a.html" style="display:block;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:500;color:#e2e8f0;background:transparent;text-decoration:none;white-space:nowrap;">Concept A — Bento Editorial</a><a href="concept-b.html" style="display:block;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:700;color:#0f172a;background:#facc15;text-decoration:none;white-space:nowrap;">• Concept B — Dark Prestige</a><a href="concept-c.html" style="display:block;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:500;color:#e2e8f0;background:transparent;text-decoration:none;white-space:nowrap;">Concept C — Modern EdTech</a><a href="theme-1-teal-gold.html" style="display:block;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:500;color:#e2e8f0;background:transparent;text-decoration:none;white-space:nowrap;">Color 1 — Teal & Gold</a><a href="theme-2-royal-indigo.html" style="display:block;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:500;color:#e2e8f0;background:transparent;text-decoration:none;white-space:nowrap;">Color 2 — Royal Indigo</a><a href="theme-3-emerald-sandstone.html" style="display:block;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:500;color:#e2e8f0;background:transparent;text-decoration:none;white-space:nowrap;">Color 3 — Emerald</a><a href="theme-4-crimson-navy.html" style="display:block;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:500;color:#e2e8f0;background:transparent;text-decoration:none;white-space:nowrap;">Color 4 — Crimson & Navy</a><a href="theme-5-slate-electric.html" style="display:block;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:500;color:#e2e8f0;background:transparent;text-decoration:none;white-space:nowrap;">Color 5 — Slate & Blue</a>
+  </div>
+  <button type="button" onclick="var m=document.getElementById('preview-menu');m.style.display=m.style.display==='flex'?'none':'flex';" style="display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:#0f172a;color:#fff;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.3);">
+    <span>&#9776; Switch Design Preview</span>
+  </button>
+</div>
+
+</body></html>
