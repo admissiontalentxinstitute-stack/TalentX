@@ -393,6 +393,8 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  border: none;
+  cursor: pointer;
   background: linear-gradient(135deg, #FFD700 0%, #FFAA00 100%);
   color: #4A000B;
   font-family: var(--font-heading);
@@ -1616,6 +1618,395 @@ a {
 .footer-previews-sep {
   color: rgba(255, 255, 255, 0.35);
   margin: 0 2px;
+}
+
+/* --- Custom Branded Dropdown (Dark & Light Themes) --- */
+.custom-select {
+  position: relative;
+  width: 100%;
+}
+
+.custom-select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-align: left;
+  transition: var(--transition-standard);
+  outline: none;
+}
+
+.custom-select-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.custom-select-arrow {
+  font-size: 0.78rem;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.custom-select.open .custom-select-arrow {
+  transform: rotate(180deg);
+}
+
+.custom-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  list-style: none;
+  border-radius: 10px;
+  padding: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 600;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.custom-select.open .custom-select-menu {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.custom-select-menu li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 7px;
+  font-size: 0.86rem;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.custom-select-menu .opt-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.custom-select-menu .opt-label i {
+  width: 16px;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.custom-select-menu .opt-check {
+  font-size: 0.75rem;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.custom-select-menu li.selected .opt-check {
+  opacity: 1;
+}
+
+/* Dark theme (inside #contact card) */
+.custom-select[data-theme="dark"] .custom-select-trigger {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.custom-select[data-theme="dark"] .custom-select-value.placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.custom-select[data-theme="dark"] .custom-select-arrow {
+  color: var(--secondary);
+}
+
+.custom-select[data-theme="dark"].open .custom-select-trigger,
+.custom-select[data-theme="dark"] .custom-select-trigger:focus {
+  border-color: var(--secondary);
+  background-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(148, 210, 189, 0.22);
+}
+
+.custom-select[data-theme="dark"] .custom-select-menu {
+  background-color: #063945;
+  border: 1px solid rgba(148, 210, 189, 0.35);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+}
+
+.custom-select[data-theme="dark"] .custom-select-menu li {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.custom-select[data-theme="dark"] .custom-select-menu .opt-label i {
+  color: var(--accent);
+}
+
+.custom-select[data-theme="dark"] .custom-select-menu li:hover,
+.custom-select[data-theme="dark"] .custom-select-menu li:focus {
+  background-color: rgba(148, 210, 189, 0.18);
+  color: #FFFFFF;
+}
+
+.custom-select[data-theme="dark"] .custom-select-menu li.selected {
+  background-color: rgba(238, 155, 0, 0.2);
+  color: #FFD700;
+  font-weight: 600;
+}
+
+.custom-select[data-theme="dark"] .custom-select-menu li.selected .opt-check {
+  color: #FFD700;
+}
+
+/* Light theme (inside Enroll Modal) */
+.custom-select[data-theme="light"] .custom-select-trigger {
+  border: 1px solid #CBD5E1;
+  background-color: #FFFFFF;
+  color: var(--text-dark);
+}
+
+.custom-select[data-theme="light"] .custom-select-value.placeholder {
+  color: #94A3B8;
+}
+
+.custom-select[data-theme="light"] .custom-select-arrow {
+  color: var(--primary);
+}
+
+.custom-select[data-theme="light"].open .custom-select-trigger,
+.custom-select[data-theme="light"] .custom-select-trigger:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 95, 115, 0.14);
+}
+
+.custom-select[data-theme="light"] .custom-select-menu {
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+}
+
+.custom-select[data-theme="light"] .custom-select-menu li {
+  color: var(--text-dark);
+}
+
+.custom-select[data-theme="light"] .custom-select-menu .opt-label i {
+  color: var(--primary);
+}
+
+.custom-select[data-theme="light"] .custom-select-menu li:hover,
+.custom-select[data-theme="light"] .custom-select-menu li:focus {
+  background-color: rgba(0, 95, 115, 0.08);
+  color: var(--primary);
+}
+
+.custom-select[data-theme="light"] .custom-select-menu li.selected {
+  background-color: rgba(0, 95, 115, 0.12);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.custom-select[data-theme="light"] .custom-select-menu li.selected .opt-check {
+  color: var(--accent);
+}
+
+/* --- Enrollment Modal Popup --- */
+body.modal-open {
+  overflow: hidden;
+}
+
+.enroll-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  overflow-y: auto;
+  background-color: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.enroll-modal-backdrop[hidden] {
+  display: none;
+}
+
+.enroll-modal-backdrop.is-visible {
+  opacity: 1;
+}
+
+.enroll-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  overflow: visible;
+  background-color: #FFFFFF;
+  color: var(--text-dark);
+  border-radius: 16px;
+  padding: 28px 26px 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  border-top: 4px solid var(--primary);
+  transform: translateY(16px) scale(0.97);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.enroll-modal-card::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+}
+
+.enroll-modal-backdrop.is-visible .enroll-modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.enroll-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #E2E8F0;
+  background-color: #F8FAFC;
+  color: var(--text-muted);
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-standard);
+}
+
+.enroll-modal-close:hover {
+  background-color: #FEE2E2;
+  border-color: #FCA5A5;
+  color: #B91C1C;
+}
+
+.enroll-modal-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-right: 28px;
+}
+
+.enroll-modal-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid #E2E8F0;
+  padding: 2px;
+  background: #FFFFFF;
+}
+
+.enroll-modal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #9A3412;
+  background-color: #FEF3C7;
+  border: 1px solid #FCD34D;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.enroll-modal-title {
+  font-family: var(--font-heading);
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.enroll-modal-subtitle {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.enroll-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.enroll-modal-form .form-group label {
+  color: var(--text-dark);
+}
+
+.enroll-modal-form .form-group input,
+.enroll-modal-form .form-group textarea {
+  border: 1px solid #CBD5E1;
+  background-color: #FFFFFF;
+  color: var(--text-dark);
+}
+
+.enroll-modal-form .form-group input::placeholder,
+.enroll-modal-form .form-group textarea::placeholder {
+  color: #94A3B8;
+}
+
+.enroll-modal-form .form-group input:focus,
+.enroll-modal-form .form-group textarea:focus {
+  border-color: var(--primary);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(0, 95, 115, 0.14);
+}
+
+.enroll-modal-form .form-note {
+  color: var(--text-muted);
+}
+
+.enroll-modal-form .form-feedback.error {
+  background-color: #FEF2F2;
+  border-color: #FCA5A5;
+  color: #B91C1C;
+}
+
+.enroll-modal-form .form-feedback.success {
+  background-color: #F0FDF4;
+  border-color: #86EFAC;
+  color: #166534;
+}
+
+@media (max-width: 576px) {
+  .enroll-modal-card {
+    padding: 24px 18px 20px;
+  }
+
+  .enroll-modal-title {
+    font-size: 1.15rem;
+  }
 }
 
 /* --- Responsive Breakpoints --- */

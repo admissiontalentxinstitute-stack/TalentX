@@ -113,9 +113,9 @@
             </div>
           </div>
 
-          <a href="#contact" class="banner-cta-btn">
+          <button type="button" class="banner-cta-btn" data-open-enroll-modal>
             Enroll Now <i class="fas fa-arrow-right"></i>
-          </a>
+          </button>
         </div>
       </div>
     </section>
@@ -838,36 +838,54 @@
                     />
                   </div>
                   <div class="form-group">
-                    <label for="inquiry-course">Class / Program *</label>
-                    <select id="inquiry-course" name="course" required>
-                      <option value="" disabled selected>
-                        Select class or stream
-                      </option>
-                      <option value="Classes 6th–8th (Foundation)">
-                        Classes 6th–8th (Foundation)
-                      </option>
-                      <option value="Classes 9th–10th (All Subjects)">
-                        Classes 9th–10th (All Subjects)
-                      </option>
-                      <option value="Classes 11th–12th (PCM)">
-                        Classes 11th–12th (PCM)
-                      </option>
-                      <option value="Classes 11th–12th (PCB)">
-                        Classes 11th–12th (PCB)
-                      </option>
-                      <option value="Classes 11th–12th (Commerce)">
-                        Classes 11th–12th (Commerce)
-                      </option>
-                      <option value="Classes 11th–12th (Arts)">
-                        Classes 11th–12th (Arts)
-                      </option>
-                      <option value="AI & Future Skills (6th–8th)">
-                        AI &amp; Future Skills (6th–8th)
-                      </option>
-                      <option value="Crash Course (9th–12th)">
-                        Crash Course (9th–12th)
-                      </option>
-                    </select>
+                    <label id="inquiry-course-label">Class / Program *</label>
+                    <div class="custom-select" data-custom-select data-theme="dark">
+                      <input type="hidden" name="course" id="inquiry-course" value="" />
+                      <button
+                        type="button"
+                        class="custom-select-trigger"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-labelledby="inquiry-course-label"
+                      >
+                        <span class="custom-select-value placeholder">Select class or stream</span>
+                        <i class="fas fa-chevron-down custom-select-arrow" aria-hidden="true"></i>
+                      </button>
+                      <ul class="custom-select-menu" role="listbox" tabindex="-1">
+                        <li role="option" tabindex="0" aria-selected="false" data-value="Classes 6th–8th (Foundation)">
+                          <span class="opt-label"><i class="fas fa-book-open"></i> Classes 6th–8th (Foundation)</span>
+                          <i class="fas fa-check opt-check" aria-hidden="true"></i>
+                        </li>
+                        <li role="option" tabindex="0" aria-selected="false" data-value="Classes 9th–10th (All Subjects)">
+                          <span class="opt-label"><i class="fas fa-graduation-cap"></i> Classes 9th–10th (All Subjects)</span>
+                          <i class="fas fa-check opt-check" aria-hidden="true"></i>
+                        </li>
+                        <li role="option" tabindex="0" aria-selected="false" data-value="Classes 11th–12th (PCM)">
+                          <span class="opt-label"><i class="fas fa-atom"></i> Classes 11th–12th (PCM)</span>
+                          <i class="fas fa-check opt-check" aria-hidden="true"></i>
+                        </li>
+                        <li role="option" tabindex="0" aria-selected="false" data-value="Classes 11th–12th (PCB)">
+                          <span class="opt-label"><i class="fas fa-dna"></i> Classes 11th–12th (PCB)</span>
+                          <i class="fas fa-check opt-check" aria-hidden="true"></i>
+                        </li>
+                        <li role="option" tabindex="0" aria-selected="false" data-value="Classes 11th–12th (Commerce)">
+                          <span class="opt-label"><i class="fas fa-chart-line"></i> Classes 11th–12th (Commerce)</span>
+                          <i class="fas fa-check opt-check" aria-hidden="true"></i>
+                        </li>
+                        <li role="option" tabindex="0" aria-selected="false" data-value="Classes 11th–12th (Arts)">
+                          <span class="opt-label"><i class="fas fa-landmark"></i> Classes 11th–12th (Arts)</span>
+                          <i class="fas fa-check opt-check" aria-hidden="true"></i>
+                        </li>
+                        <li role="option" tabindex="0" aria-selected="false" data-value="AI & Future Skills (6th–8th)">
+                          <span class="opt-label"><i class="fas fa-robot"></i> AI &amp; Future Skills (6th–8th)</span>
+                          <i class="fas fa-check opt-check" aria-hidden="true"></i>
+                        </li>
+                        <li role="option" tabindex="0" aria-selected="false" data-value="Crash Course (9th–12th)">
+                          <span class="opt-label"><i class="fas fa-bolt"></i> Crash Course (9th–12th)</span>
+                          <i class="fas fa-check opt-check" aria-hidden="true"></i>
+                        </li>
+                      </ul>
+                    </div>
                   </div>
                   <div class="form-group">
                     <label for="inquiry-message">Your Query</label>
@@ -991,6 +1009,146 @@
       <span class="whatsapp-tooltip">Chat on WhatsApp</span>
       <i class="fab fa-whatsapp"></i>
     </a>
+
+    <!-- Enrollment Modal Popup -->
+    <div
+      id="enroll-modal"
+      class="enroll-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="enroll-modal-title"
+      hidden
+    >
+      <div class="enroll-modal-card">
+        <button
+          type="button"
+          class="enroll-modal-close"
+          data-close-enroll-modal
+          aria-label="Close enrollment popup"
+        >
+          <i class="fas fa-xmark"></i>
+        </button>
+
+        <div class="enroll-modal-header">
+          <img
+            src="images/logo.png"
+            alt="Shree TalentX Institute Emblem"
+            class="enroll-modal-logo"
+          />
+          <div>
+            <span class="enroll-modal-badge">
+              <i class="fas fa-bolt"></i> Admissions Open
+            </span>
+            <h2 id="enroll-modal-title" class="enroll-modal-title">
+              Enroll Now / Free Demo Class
+            </h2>
+            <p class="enroll-modal-subtitle">
+              Fill in your details and send your query instantly on WhatsApp.
+            </p>
+          </div>
+        </div>
+
+        <form id="enroll-modal-form" class="enroll-modal-form" novalidate>
+          <div class="form-group">
+            <label for="modal-name">Full Name *</label>
+            <input
+              type="text"
+              id="modal-name"
+              name="name"
+              placeholder="Enter student or parent name"
+              required
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="modal-phone">Phone Number *</label>
+            <input
+              type="tel"
+              id="modal-phone"
+              name="phone"
+              placeholder="e.g. 9876543210"
+              required
+              autocomplete="tel"
+            />
+          </div>
+
+          <div class="form-group">
+            <label id="modal-course-label">Class / Program *</label>
+            <div class="custom-select" data-custom-select data-theme="light">
+              <input type="hidden" name="course" id="modal-course" value="" />
+              <button
+                type="button"
+                class="custom-select-trigger"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-labelledby="modal-course-label"
+              >
+                <span class="custom-select-value placeholder">Select class or stream</span>
+                <i class="fas fa-chevron-down custom-select-arrow" aria-hidden="true"></i>
+              </button>
+              <ul class="custom-select-menu" role="listbox" tabindex="-1">
+                <li role="option" tabindex="0" aria-selected="false" data-value="Classes 6th–8th (Foundation)">
+                  <span class="opt-label"><i class="fas fa-book-open"></i> Classes 6th–8th (Foundation)</span>
+                  <i class="fas fa-check opt-check" aria-hidden="true"></i>
+                </li>
+                <li role="option" tabindex="0" aria-selected="false" data-value="Classes 9th–10th (All Subjects)">
+                  <span class="opt-label"><i class="fas fa-graduation-cap"></i> Classes 9th–10th (All Subjects)</span>
+                  <i class="fas fa-check opt-check" aria-hidden="true"></i>
+                </li>
+                <li role="option" tabindex="0" aria-selected="false" data-value="Classes 11th–12th (PCM)">
+                  <span class="opt-label"><i class="fas fa-atom"></i> Classes 11th–12th (PCM)</span>
+                  <i class="fas fa-check opt-check" aria-hidden="true"></i>
+                </li>
+                <li role="option" tabindex="0" aria-selected="false" data-value="Classes 11th–12th (PCB)">
+                  <span class="opt-label"><i class="fas fa-dna"></i> Classes 11th–12th (PCB)</span>
+                  <i class="fas fa-check opt-check" aria-hidden="true"></i>
+                </li>
+                <li role="option" tabindex="0" aria-selected="false" data-value="Classes 11th–12th (Commerce)">
+                  <span class="opt-label"><i class="fas fa-chart-line"></i> Classes 11th–12th (Commerce)</span>
+                  <i class="fas fa-check opt-check" aria-hidden="true"></i>
+                </li>
+                <li role="option" tabindex="0" aria-selected="false" data-value="Classes 11th–12th (Arts)">
+                  <span class="opt-label"><i class="fas fa-landmark"></i> Classes 11th–12th (Arts)</span>
+                  <i class="fas fa-check opt-check" aria-hidden="true"></i>
+                </li>
+                <li role="option" tabindex="0" aria-selected="false" data-value="AI & Future Skills (6th–8th)">
+                  <span class="opt-label"><i class="fas fa-robot"></i> AI &amp; Future Skills (6th–8th)</span>
+                  <i class="fas fa-check opt-check" aria-hidden="true"></i>
+                </li>
+                <li role="option" tabindex="0" aria-selected="false" data-value="Crash Course (9th–12th)">
+                  <span class="opt-label"><i class="fas fa-bolt"></i> Crash Course (9th–12th)</span>
+                  <i class="fas fa-check opt-check" aria-hidden="true"></i>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="modal-message">Your Query</label>
+            <textarea
+              id="modal-message"
+              name="message"
+              rows="2"
+              placeholder="Ask about batch timings, fees, or demo classes..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="whatsapp-submit-btn">
+            <i class="fab fa-whatsapp"></i> Send Enrollment on WhatsApp
+          </button>
+          <p class="form-note">
+            Opens WhatsApp (+91 7231051234) with your inquiry pre-filled.
+          </p>
+          <div
+            id="modal-form-feedback"
+            class="form-feedback"
+            role="status"
+            aria-live="polite"
+          ></div>
+        </form>
+      </div>
+    </div>
 
     <script src="script.js"></script>
   </body>
