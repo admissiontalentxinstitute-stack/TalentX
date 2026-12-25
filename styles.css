@@ -1854,25 +1854,16 @@ body.modal-open {
   max-width: 480px;
   margin: auto;
   overflow: visible;
-  background-color: #FFFFFF;
+  background:
+    linear-gradient(90deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%) top / 100% 5px no-repeat,
+    #FFFFFF;
+  background-clip: padding-box;
   color: var(--text-dark);
   border-radius: 16px;
-  padding: 28px 26px 24px;
+  padding: 32px 26px 24px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-  border-top: 4px solid var(--primary);
   transform: translateY(16px) scale(0.97);
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.enroll-modal-card::before {
-  content: '';
-  position: absolute;
-  top: -4px;
-  left: 0;
-  right: 0;
-  height: 4px;
-  border-radius: 16px 16px 0 0;
-  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
 }
 
 .enroll-modal-backdrop.is-visible .enroll-modal-card {

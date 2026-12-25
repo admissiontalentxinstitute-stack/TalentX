@@ -1035,4 +1035,255 @@
     })();
   </script>
 
+
+<!-- Shared Enrollment Modal & Custom Dropdown (All Previews) -->
+<style>
+  .txm-backdrop {
+    position: fixed; inset: 0; z-index: 10000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px 16px; overflow-y: auto;
+    background: rgba(15,23,42,0.65);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    opacity: 0; transition: opacity 0.22s ease;
+    font-family: 'Open Sans', system-ui, sans-serif;
+  }
+  .txm-backdrop[hidden] { display: none !important; }
+  .txm-backdrop.is-visible { opacity: 1; }
+  .txm-card {
+    position: relative; width: 100%; max-width: 470px; margin: auto;
+    background:
+      linear-gradient(90deg, #005F73 0%, #94D2BD 50%, #EE9B00 100%) top / 100% 5px no-repeat,
+      #FFFFFF;
+    color: #0F172A; border-radius: 16px;
+    padding: 30px 24px 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    transform: translateY(14px) scale(0.97);
+    transition: transform 0.24s cubic-bezier(0.22,1,0.36,1);
+  }
+  .txm-backdrop.is-visible .txm-card { transform: translateY(0) scale(1); }
+  .txm-close {
+    position: absolute; top: 14px; right: 14px; width: 34px; height: 34px;
+    border-radius: 50%; border: 1px solid #E2E8F0; background: #F8FAFC;
+    color: #475569; font-size: 20px; line-height: 1; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .txm-close:hover { background: #FEE2E2; border-color: #FCA5A5; color: #B91C1C; }
+  .txm-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; padding-right: 30px; }
+  .txm-logo { width: 46px; height: 46px; border-radius: 50%; object-fit: contain; border: 1px solid #E2E8F0; padding: 2px; background: #FFF; flex-shrink: 0; }
+  .txm-badge { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: #9A3412; background: #FEF3C7; border: 1px solid #FCD34D; padding: 2px 9px; border-radius: 999px; margin-bottom: 5px; }
+  .txm-title { font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 700; color: #005F73; line-height: 1.25; margin: 0 0 3px; }
+  .txm-sub { font-size: 13px; color: #475569; margin: 0; }
+  .txm-form { display: flex; flex-direction: column; gap: 12px; }
+  .txm-group { display: flex; flex-direction: column; gap: 4px; }
+  .txm-group label { font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 600; color: #0F172A; }
+  .txm-group input, .txm-group textarea {
+    width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #CBD5E1;
+    background: #FFF; color: #0F172A; font-size: 14px; outline: none; box-sizing: border-box;
+  }
+  .txm-group input:focus, .txm-group textarea:focus { border-color: #005F73; box-shadow: 0 0 0 3px rgba(0,95,115,0.14); }
+  .txm-select { position: relative; width: 100%; }
+  .txm-select-btn {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px; border-radius: 8px; border: 1px solid #CBD5E1;
+    background: #FFF; color: #0F172A; font-size: 14px; cursor: pointer; text-align: left;
+  }
+  .txm-select-val.is-ph { color: #94A3B8; }
+  .txm-select-arrow { font-size: 12px; color: #005F73; transition: transform 0.2s ease; }
+  .txm-select.open .txm-select-arrow { transform: rotate(180deg); }
+  .txm-select.open .txm-select-btn { border-color: #005F73; box-shadow: 0 0 0 3px rgba(0,95,115,0.14); }
+  .txm-menu {
+    position: absolute; top: calc(100% + 6px); left: 0; right: 0; list-style: none; margin: 0; padding: 6px;
+    background: #FFF; border: 1px solid #CBD5E1; border-radius: 10px;
+    box-shadow: 0 14px 32px rgba(15,23,42,0.18); max-height: 220px; overflow-y: auto; z-index: 10010;
+    display: none;
+  }
+  .txm-select.open .txm-menu { display: block; }
+  .txm-menu li {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 10px; border-radius: 7px; font-size: 13px; color: #0F172A; cursor: pointer;
+  }
+  .txm-menu li:hover, .txm-menu li:focus { background: rgba(0,95,115,0.08); color: #005F73; outline: none; }
+  .txm-menu li.selected { background: rgba(0,95,115,0.12); color: #005F73; font-weight: 600; }
+  .txm-menu .chk { opacity: 0; color: #EE9B00; font-weight: 700; }
+  .txm-menu li.selected .chk { opacity: 1; }
+  .txm-submit {
+    width: 100%; padding: 12px 16px; border: none; border-radius: 8px;
+    background: #25D366; color: #062A14; font-family: 'Poppins', sans-serif;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(37,211,102,0.28);
+  }
+  .txm-submit:hover { background: #2EE472; }
+  .txm-note { font-size: 11px; color: #64748B; text-align: center; margin: 0; }
+  .txm-fb { font-size: 12px; font-weight: 600; text-align: center; border-radius: 6px; }
+  .txm-fb.err { padding: 8px 10px; background: #FEF2F2; border: 1px solid #FCA5A5; color: #B91C1C; }
+  .txm-fb.ok { padding: 8px 10px; background: #F0FDF4; border: 1px solid #86EFAC; color: #166534; }
+</style>
+
+<div id="txm-modal" class="txm-backdrop" role="dialog" aria-modal="true" aria-labelledby="txm-title" hidden>
+  <div class="txm-card">
+    <button type="button" class="txm-close" data-txm-close aria-label="Close enrollment popup">&times;</button>
+    <div class="txm-header">
+      <img src="../images/logo.png" alt="Shree TalentX Institute" class="txm-logo" />
+      <div>
+        <span class="txm-badge">Admissions Open</span>
+        <h2 id="txm-title" class="txm-title">Enroll Now / Free Demo Class</h2>
+        <p class="txm-sub">Fill in your details and send your query directly to WhatsApp.</p>
+      </div>
+    </div>
+    <form id="txm-form" class="txm-form" novalidate>
+      <div class="txm-group">
+        <label for="txm-name">Full Name *</label>
+        <input id="txm-name" name="name" type="text" placeholder="Enter student or parent name" required />
+      </div>
+      <div class="txm-group">
+        <label for="txm-phone">Phone Number *</label>
+        <input id="txm-phone" name="phone" type="tel" placeholder="e.g. 9876543210" required />
+      </div>
+      <div class="txm-group">
+        <label>Class / Program *</label>
+        <div class="txm-select" id="txm-select">
+          <input type="hidden" name="course" id="txm-course" value="" />
+          <button type="button" class="txm-select-btn" aria-haspopup="listbox" aria-expanded="false">
+            <span class="txm-select-val is-ph">Select class or stream</span>
+            <span class="txm-select-arrow">&#9662;</span>
+          </button>
+          <ul class="txm-menu" role="listbox">
+            <li role="option" tabindex="0" data-value="Classes 6th–8th (Foundation)"><span>Classes 6th–8th (Foundation)</span><span class="chk">&#10003;</span></li>
+            <li role="option" tabindex="0" data-value="Classes 9th–10th (All Subjects)"><span>Classes 9th–10th (All Subjects)</span><span class="chk">&#10003;</span></li>
+            <li role="option" tabindex="0" data-value="Classes 11th–12th (PCM)"><span>Classes 11th–12th (PCM)</span><span class="chk">&#10003;</span></li>
+            <li role="option" tabindex="0" data-value="Classes 11th–12th (PCB)"><span>Classes 11th–12th (PCB)</span><span class="chk">&#10003;</span></li>
+            <li role="option" tabindex="0" data-value="Classes 11th–12th (Commerce)"><span>Classes 11th–12th (Commerce)</span><span class="chk">&#10003;</span></li>
+            <li role="option" tabindex="0" data-value="Classes 11th–12th (Arts)"><span>Classes 11th–12th (Arts)</span><span class="chk">&#10003;</span></li>
+            <li role="option" tabindex="0" data-value="AI &amp; Future Skills (6th–8th)"><span>AI &amp; Future Skills (6th–8th)</span><span class="chk">&#10003;</span></li>
+            <li role="option" tabindex="0" data-value="Crash Course (9th–12th)"><span>Crash Course (9th–12th)</span><span class="chk">&#10003;</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="txm-group">
+        <label for="txm-msg">Your Query</label>
+        <textarea id="txm-msg" name="message" rows="2" placeholder="Ask about batch timings, fees, or demo classes..."></textarea>
+      </div>
+      <button type="submit" class="txm-submit">Send Enrollment on WhatsApp</button>
+      <p class="txm-note">Opens WhatsApp (+91 7231051234) with your inquiry pre-filled.</p>
+      <div id="txm-fb" class="txm-fb" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  var modal = document.getElementById('txm-modal');
+  if (!modal) return;
+  var INITIAL_MS = 2000;
+  var REOPEN_MS = [5000, 15000];
+  var MAX_AUTO = 3;
+  var COUNT_KEY = 'talentx_modal_auto_count';
+  var SUB_KEY = 'talentx_inquiry_submitted';
+  var timer = null;
+
+  var sel = document.getElementById('txm-select');
+  var selBtn = sel.querySelector('.txm-select-btn');
+  var selVal = sel.querySelector('.txm-select-val');
+  var selInput = document.getElementById('txm-course');
+  var opts = Array.from(sel.querySelectorAll('[role="option"]'));
+
+  function getCount() { return Number(sessionStorage.getItem(COUNT_KEY) || '0'); }
+  function isSub() { return sessionStorage.getItem(SUB_KEY) === '1'; }
+  function clearT() { if (timer) { clearTimeout(timer); timer = null; } }
+
+  function openM(isAuto) {
+    clearT();
+    if (!modal.hidden) return;
+    modal.hidden = false;
+    requestAnimationFrame(function () { modal.classList.add('is-visible'); });
+    document.body.style.overflow = 'hidden';
+    if (!isAuto) setTimeout(function () { document.getElementById('txm-name').focus(); }, 100);
+  }
+  function closeM() {
+    if (modal.hidden) return;
+    sel.classList.remove('open');
+    selBtn.setAttribute('aria-expanded', 'false');
+    modal.classList.remove('is-visible');
+    document.body.style.overflow = '';
+    setTimeout(function () { modal.hidden = true; }, 220);
+    var cnt = getCount();
+    if (!isSub() && cnt > 0 && cnt < MAX_AUTO) sched(REOPEN_MS[cnt - 1] || 15000);
+  }
+  function sched(ms) {
+    clearT();
+    if (isSub() || getCount() >= MAX_AUTO) return;
+    timer = setTimeout(function () {
+      if (isSub() || getCount() >= MAX_AUTO || !modal.hidden) return;
+      sessionStorage.setItem(COUNT_KEY, String(getCount() + 1));
+      openM(true);
+    }, ms);
+  }
+
+  // Bind ALL "Enroll Now" links/buttons inside preview pages
+  document.querySelectorAll('a, button').forEach(function (el) {
+    if (el.closest('#txm-modal') || el.closest('.tpn-bar')) return;
+    if (/enroll/i.test(el.textContent || '')) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        openM(false);
+      });
+    }
+  });
+
+  modal.querySelector('[data-txm-close]').addEventListener('click', closeM);
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) closeM();
+    if (!e.target.closest('#txm-select')) {
+      sel.classList.remove('open');
+      selBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) {
+      if (sel.classList.contains('open')) { sel.classList.remove('open'); selBtn.setAttribute('aria-expanded', 'false'); return; }
+      closeM();
+    }
+  });
+
+  selBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var o = sel.classList.toggle('open');
+    selBtn.setAttribute('aria-expanded', String(o));
+  });
+  opts.forEach(function (opt) {
+    opt.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var v = opt.getAttribute('data-value') || '';
+      selInput.value = v;
+      selVal.textContent = v;
+      selVal.classList.remove('is-ph');
+      opts.forEach(function (x) { x.classList.toggle('selected', x === opt); });
+      sel.classList.remove('open');
+      selBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  document.getElementById('txm-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var fb = document.getElementById('txm-fb');
+    var name = f.name.value.trim();
+    var phone = f.phone.value.trim();
+    var course = selInput.value.trim();
+    var msg = f.message.value.trim();
+    if (!name) { fb.className = 'txm-fb err'; fb.textContent = 'Please enter your full name.'; return; }
+    if (phone.replace(/\D/g, '').length < 10) { fb.className = 'txm-fb err'; fb.textContent = 'Please enter a valid 10-digit phone number.'; return; }
+    if (!course) { fb.className = 'txm-fb err'; fb.textContent = 'Please select a class or program.'; return; }
+    var text = 'Hello Shree TalentX Institute, I would like to inquire about admissions.\n\nName: ' + name + '\nPhone: ' + phone + '\nProgram: ' + course + (msg ? '\nQuery: ' + msg : '');
+    window.open('https://wa.me/917231051234?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+    sessionStorage.setItem(SUB_KEY, '1');
+    clearT();
+    fb.className = 'txm-fb ok';
+    fb.textContent = 'Opening WhatsApp with your inquiry ready to send.';
+    setTimeout(closeM, 1200);
+  });
+
+  if (!isSub() && getCount() < MAX_AUTO) sched(INITIAL_MS);
+})();
+</script>
+
 </body></html>
