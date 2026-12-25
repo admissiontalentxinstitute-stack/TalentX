@@ -23,7 +23,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--header-height);
+  scroll-padding-top: calc(var(--header-height) + 56px);
 }
 
 * {
@@ -243,15 +243,16 @@ a {
   border-color: var(--primary);
 }
 
-/* --- Sleek Modern Offer Banner --- */
+/* --- Sleek Modern Sticky Offer Banner --- */
 .crash-course-banner {
   background: linear-gradient(135deg, #2D0006 0%, #58000B 45%, #7A000E 100%);
-  position: relative;
+  position: sticky;
+  top: var(--header-height);
   color: #FFFFFF;
   padding: 10px 0;
   border-bottom: 2px solid rgba(255, 215, 0, 0.4);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-  z-index: 10;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+  z-index: 250;
 }
 
 .crash-course-banner::before {
@@ -2233,18 +2234,28 @@ body.modal-open {
 
 /* --- Responsive Breakpoints --- */
 @media (max-width: 992px) {
+  html {
+    scroll-padding-top: calc(var(--header-height) + 96px);
+  }
+
+  .crash-course-banner {
+    padding: 8px 0;
+  }
+
   .banner-container {
     flex-direction: column;
     text-align: center;
-    gap: 12px;
+    gap: 8px;
   }
 
   .banner-left-wrap {
     justify-content: center;
+    gap: 8px 12px;
   }
 
   .banner-right-wrap {
     justify-content: center;
+    gap: 10px;
   }
 
   .hero-container {
@@ -2336,22 +2347,82 @@ body.modal-open {
 }
 
 @media (max-width: 576px) {
+  html {
+    scroll-padding-top: calc(var(--header-height) + 124px);
+  }
+
+  .crash-course-banner {
+    padding: 7px 0 8px;
+  }
+
+  .crash-course-banner .container {
+    padding: 0 12px;
+  }
+
+  .banner-container {
+    gap: 6px;
+  }
+
+  .banner-left-wrap {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .banner-badge {
+    font-size: 0.62rem;
+    padding: 2px 8px;
+    letter-spacing: 0.6px;
+  }
+
   .banner-text-group {
     flex-direction: column;
-    gap: 4px;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .banner-title {
+    font-size: 0.85rem;
+    line-height: 1.2;
+    justify-content: center;
+  }
+
+  .banner-meta {
+    font-size: 0.7rem;
+    line-height: 1.25;
+    gap: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 6px;
+  }
+
+  .banner-meta .dot-sep {
+    display: inline;
+  }
+
+  .banner-right-wrap {
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
   }
 
   .countdown-compact {
     padding: 3px 8px;
+    gap: 2px;
   }
 
   .count-box {
-    font-size: 0.775rem;
+    font-size: 0.76rem;
+  }
+
+  .count-box small {
+    font-size: 0.6rem;
   }
 
   .banner-cta-btn {
-    font-size: 0.725rem;
-    padding: 5px 12px;
+    font-size: 0.7rem;
+    padding: 6px 13px;
   }
 
   .faculty-grid {
