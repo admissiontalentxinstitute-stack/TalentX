@@ -99,9 +99,74 @@
     onScroll();
   }
 
+  // --- Quick Contact Us -> WhatsApp Message ---
+  function initWhatsAppForm() {
+    const form = document.getElementById('whatsapp-contact-form');
+    const feedback = document.getElementById('form-feedback');
+    if (!form || !feedback) return;
+
+    const WHATSAPP_NUMBER = '917231051234';
+
+    function setFeedback(type, message) {
+      feedback.className = 'form-feedback ' + type;
+      feedback.textContent = message;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = form.name.value.trim();
+      const rawPhone = form.phone.value.trim();
+      const digitsOnly = rawPhone.replace(/\D/g, '');
+      const course = form.course.value;
+      const message = form.message.value.trim();
+
+      if (!name) {
+        setFeedback('error', 'Please enter your full name.');
+        form.name.focus();
+        return;
+      }
+
+      if (digitsOnly.length < 10) {
+        setFeedback('error', 'Please enter a valid 10-digit phone number.');
+        form.phone.focus();
+        return;
+      }
+
+      if (!course) {
+        setFeedback('error', 'Please select a class or program.');
+        form.course.focus();
+        return;
+      }
+
+      const lines = [
+        'Hello Shree TalentX Institute, I would like to inquire about admissions.',
+        '',
+        'Name: ' + name,
+        'Phone: ' + rawPhone,
+        'Program: ' + course
+      ];
+
+      if (message) {
+        lines.push('Query: ' + message);
+      }
+
+      const url =
+        'https://wa.me/' +
+        WHATSAPP_NUMBER +
+        '?text=' +
+        encodeURIComponent(lines.join('\n'));
+
+      window.open(url, '_blank', 'noopener,noreferrer');
+      setFeedback('success', 'Opening WhatsApp with your inquiry ready to send.');
+      form.reset();
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initCountdown();
     initMobileNav();
     initScrollBehavior();
+    initWhatsAppForm();
   });
 })();

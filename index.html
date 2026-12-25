@@ -802,6 +802,98 @@
             </div>
 
             <div class="contact-hours">
+              <div class="hours-box quick-form-box">
+                <div class="hours-header">
+                  <i class="fab fa-whatsapp"></i>
+                  <span>Quick Contact Us</span>
+                </div>
+                <p class="quick-form-desc">
+                  Send your admission or batch query directly to our WhatsApp.
+                </p>
+                <form
+                  id="whatsapp-contact-form"
+                  class="quick-contact-form"
+                  novalidate
+                >
+                  <div class="form-group">
+                    <label for="inquiry-name">Full Name *</label>
+                    <input
+                      type="text"
+                      id="inquiry-name"
+                      name="name"
+                      placeholder="Enter your full name"
+                      required
+                      autocomplete="name"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="inquiry-phone">Phone Number *</label>
+                    <input
+                      type="tel"
+                      id="inquiry-phone"
+                      name="phone"
+                      placeholder="e.g. 9876543210"
+                      required
+                      autocomplete="tel"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="inquiry-course">Class / Program *</label>
+                    <select id="inquiry-course" name="course" required>
+                      <option value="" disabled selected>
+                        Select class or stream
+                      </option>
+                      <option value="Classes 6th–8th (Foundation)">
+                        Classes 6th–8th (Foundation)
+                      </option>
+                      <option value="Classes 9th–10th (All Subjects)">
+                        Classes 9th–10th (All Subjects)
+                      </option>
+                      <option value="Classes 11th–12th (PCM)">
+                        Classes 11th–12th (PCM)
+                      </option>
+                      <option value="Classes 11th–12th (PCB)">
+                        Classes 11th–12th (PCB)
+                      </option>
+                      <option value="Classes 11th–12th (Commerce)">
+                        Classes 11th–12th (Commerce)
+                      </option>
+                      <option value="Classes 11th–12th (Arts)">
+                        Classes 11th–12th (Arts)
+                      </option>
+                      <option value="AI & Future Skills (6th–8th)">
+                        AI &amp; Future Skills (6th–8th)
+                      </option>
+                      <option value="Crash Course (9th–12th)">
+                        Crash Course (9th–12th)
+                      </option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="inquiry-message">Your Query</label>
+                    <textarea
+                      id="inquiry-message"
+                      name="message"
+                      rows="3"
+                      placeholder="Ask about batch timings, fees, or demo classes..."
+                    ></textarea>
+                  </div>
+                  <button type="submit" class="whatsapp-submit-btn">
+                    <i class="fab fa-whatsapp"></i> Send Message on WhatsApp
+                  </button>
+                  <p class="form-note">
+                    Opens WhatsApp with your message pre-filled so you can tap
+                    Send.
+                  </p>
+                  <div
+                    id="form-feedback"
+                    class="form-feedback"
+                    role="status"
+                    aria-live="polite"
+                  ></div>
+                </form>
+              </div>
+
               <div class="hours-box">
                 <div class="hours-header">
                   <i class="far fa-clock"></i>
@@ -872,6 +964,18 @@
         </div>
       </div>
     </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a
+      href="https://wa.me/917231051234?text=Hello%20Shree%20TalentX%20Institute%2C%20I%20have%20a%20query%20about%20your%20coaching%20programs%20and%20admissions."
+      class="whatsapp-float"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Send a query on WhatsApp"
+    >
+      <span class="whatsapp-tooltip">Chat on WhatsApp</span>
+      <i class="fab fa-whatsapp"></i>
+    </a>
 
     <script src="script.js"></script>
   </body>
