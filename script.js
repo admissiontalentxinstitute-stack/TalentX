@@ -3,14 +3,16 @@
 
   const WHATSAPP_NUMBER = '917231051234';
 
-  // --- Auto-open Popup Timing Configuration ---
+  // --- Auto-open Popup Configuration (resets on EVERY page refresh!) ---
   const POPUP_CONFIG = {
-    initialDelayMs: 2000,          // 1st auto-open after 2s on load
+    initialDelayMs: 150,           // Opens right away on every page load/refresh
     reopenDelaysMs: [5000, 15000], // 2nd auto-open: 5s after close; 3rd: 15s after close
-    maxAutoOpens: 3,               // Max 3 auto-opens per session
-    countKey: 'talentx_modal_auto_count',
-    submittedKey: 'talentx_inquiry_submitted'
+    maxAutoOpens: 3                // Max 3 auto-opens per page load
   };
+
+  // In-memory state (intentionally resets on every refresh)
+  let autoOpenCount = 0;
+  let inquirySubmitted = false;
 
   // --- Live Countdown Timer (starts from 03d : 12h : 45m : 28s) ---
   function initCountdown() {
@@ -133,25 +135,32 @@
       });
     }
 
-    selects.forEach((el) => {
-      const trigger = el.querySelector('.custom-select-trigger');
+    function setSelectValue(el, value) {
       const hidden = el.querySelector('input[type="hidden"]');
       const valueEl = el.querySelector('.custom-select-value');
       const options = Array.from(el.querySelectorAll('[role="option"]'));
-      if (!trigger || !hidden || !valueEl) return;
+      const match = options.find((o) => o.getAttribute('data-value') === value);
+      if (!match || !hidden || !valueEl) return;
+      hidden.value = value;
+      valueEl.textContent = value;
+      valueEl.classList.remove('placeholder');
+      options.forEach((o) => {
+        const selected = o === match;
+        o.setAttribute('aria-selected', String(selected));
+        o.classList.toggle('selected', selected);
+      });
+    }
+
+    selects.forEach((el) => {
+      const trigger = el.querySelector('.custom-select-trigger');
+      const options = Array.from(el.querySelectorAll('[role="option"]'));
+      if (!trigger) return;
 
       el._resetCustomSelect = () => resetSelect(el);
+      el._setCustomSelectValue = (val) => setSelectValue(el, val);
 
       function choose(opt) {
-        const val = opt.getAttribute('data-value') || '';
-        hidden.value = val;
-        valueEl.textContent = val;
-        valueEl.classList.remove('placeholder');
-        options.forEach((o) => {
-          const selected = o === opt;
-          o.setAttribute('aria-selected', String(selected));
-          o.classList.toggle('selected', selected);
-        });
+        setSelectValue(el, opt.getAttribute('data-value') || '');
         el.classList.remove('open');
         trigger.setAttribute('aria-expanded', 'false');
         trigger.focus();
@@ -276,7 +285,7 @@
         encodeURIComponent(lines.join('\n'));
 
       window.open(url, '_blank', 'noopener,noreferrer');
-      sessionStorage.setItem(POPUP_CONFIG.submittedKey, '1');
+      inquirySubmitted = true;
       setFeedback('success', 'Opening WhatsApp with your inquiry ready to send.');
       form.reset();
       form.querySelectorAll('[data-custom-select]').forEach((el) => {
@@ -289,7 +298,26 @@
     });
   }
 
-  // --- Enrollment Modal Popup with Escalating Auto-Open (2s -> 5s -> 15s, max 3 times) ---
+  // --- Map clicked card text to matching dropdown option ---
+  function detectProgramFromCard(card) {
+    const text = (card.textContent || '').toLowerCase();
+    if (card.classList.contains('ai-card')) return 'AI & Future Skills (6th–8th)';
+    if (text.includes('pcm')) return 'Classes 11th–12th (PCM)';
+    if (text.includes('pcb')) return 'Classes 11th–12th (PCB)';
+    if (text.includes('commerce')) return 'Classes 11th–12th (Commerce)';
+    if (text.includes('arts') || text.includes('humanities')) return 'Classes 11th–12th (Arts)';
+    if (text.includes('6th') && text.includes('8th')) return 'Classes 6th–8th (Foundation)';
+    if (text.includes('9th') && text.includes('10th')) return 'Classes 9th–10th (All Subjects)';
+    if (text.includes('crash')) return 'Crash Course (9th–12th)';
+    if (card.closest('.subjects-container')) {
+      const heading = (card.closest('.subjects-container').querySelector('.streams-section-title')?.textContent || '').toLowerCase();
+      if (heading.includes('6th')) return 'Classes 6th–8th (Foundation)';
+      if (heading.includes('9th')) return 'Classes 9th–10th (All Subjects)';
+    }
+    return '';
+  }
+
+  // --- Enrollment Modal Popup (opens right away on EVERY refresh, escalating 5s -> 15s, max 3) ---
   function initEnrollModal() {
     const modal = document.getElementById('enroll-modal');
     if (!modal) return;
@@ -298,20 +326,9 @@
     const openButtons = document.querySelectorAll('[data-open-enroll-modal]');
     const nameInput = modal.querySelector('#modal-name');
     const inlineForm = document.getElementById('whatsapp-contact-form');
+    const modalSelect = modal.querySelector('[data-custom-select]');
     let autoTimer = null;
     let lastFocused = null;
-
-    function getAutoCount() {
-      return Number(sessionStorage.getItem(POPUP_CONFIG.countKey) || '0');
-    }
-
-    function setAutoCount(n) {
-      sessionStorage.setItem(POPUP_CONFIG.countKey, String(n));
-    }
-
-    function isSubmitted() {
-      return sessionStorage.getItem(POPUP_CONFIG.submittedKey) === '1';
-    }
 
     function isOpen() {
       return !modal.hidden;
@@ -326,22 +343,24 @@
 
     function scheduleAutoOpen(delayMs) {
       clearAutoTimer();
-      if (isSubmitted() || getAutoCount() >= POPUP_CONFIG.maxAutoOpens) return;
+      if (inquirySubmitted || autoOpenCount >= POPUP_CONFIG.maxAutoOpens) return;
 
       autoTimer = setTimeout(() => {
-        if (isSubmitted() || getAutoCount() >= POPUP_CONFIG.maxAutoOpens || isOpen()) return;
-        // If user is actively typing in the inline contact form, wait 5s and retry
+        if (inquirySubmitted || autoOpenCount >= POPUP_CONFIG.maxAutoOpens || isOpen()) return;
         if (inlineForm && inlineForm.contains(document.activeElement)) {
           scheduleAutoOpen(5000);
           return;
         }
-        setAutoCount(getAutoCount() + 1);
+        autoOpenCount += 1;
         openModal(true);
       }, delayMs);
     }
 
-    function openModal(isAuto) {
+    function openModal(isAuto, preselectValue) {
       clearAutoTimer();
+      if (preselectValue && modalSelect && typeof modalSelect._setCustomSelectValue === 'function') {
+        modalSelect._setCustomSelectValue(preselectValue);
+      }
       if (isOpen()) return;
       lastFocused = document.activeElement;
       modal.hidden = false;
@@ -354,7 +373,6 @@
 
     function closeModal() {
       if (!isOpen()) return;
-      // Close any open dropdown inside the modal
       modal.querySelectorAll('[data-custom-select].open').forEach((s) => {
         s.classList.remove('open');
         const b = s.querySelector('.custom-select-trigger');
@@ -370,18 +388,48 @@
         lastFocused.focus();
       }
 
-      // Schedule next escalating auto-open if under max limit and not submitted
-      const count = getAutoCount();
-      if (!isSubmitted() && count > 0 && count < POPUP_CONFIG.maxAutoOpens) {
-        const nextDelay = POPUP_CONFIG.reopenDelaysMs[count - 1] || 15000;
+      if (!inquirySubmitted && autoOpenCount > 0 && autoOpenCount < POPUP_CONFIG.maxAutoOpens) {
+        const nextDelay = POPUP_CONFIG.reopenDelaysMs[autoOpenCount - 1] || 15000;
         scheduleAutoOpen(nextDelay);
       }
     }
 
+    // Enroll Now buttons
     openButtons.forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        openModal(false);
+        openModal(false, '');
+      });
+    });
+
+    // Make EVERY card clickable to open the Enroll / Contact modal
+    const cardSelectors = [
+      '.highlight-card',
+      '.program-card',
+      '.subject-card',
+      '.stream-card',
+      '.ai-card',
+      '.faculty-card',
+      '.value-card',
+      '.facility-card'
+    ].join(', ');
+
+    document.querySelectorAll(cardSelectors).forEach((card) => {
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+
+      const handleOpen = (e) => {
+        if (e.target.closest('a, button')) return;
+        const suggested = detectProgramFromCard(card);
+        openModal(false, suggested);
+      };
+
+      card.addEventListener('click', handleOpen);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleOpen(e);
+        }
       });
     });
 
@@ -393,26 +441,20 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && isOpen()) {
-        // Let open custom dropdown handle Escape first
         if (modal.querySelector('[data-custom-select].open')) return;
         closeModal();
       }
     });
 
-    // Expose submit hook for both forms
-    window._talentxStopModalAuto = () => {
-      clearAutoTimer();
-    };
+    window._talentxStopModalAuto = clearAutoTimer;
 
     bindWhatsAppForm('enroll-modal-form', 'modal-form-feedback', () => {
       clearAutoTimer();
       setTimeout(closeModal, 1200);
     });
 
-    // Start 1st auto-open timer
-    if (!isSubmitted() && getAutoCount() < POPUP_CONFIG.maxAutoOpens) {
-      scheduleAutoOpen(POPUP_CONFIG.initialDelayMs);
-    }
+    // Open immediately on every page load / refresh
+    scheduleAutoOpen(POPUP_CONFIG.initialDelayMs);
   }
 
   document.addEventListener('DOMContentLoaded', () => {
